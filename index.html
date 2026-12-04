@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FareScout</title>
+<meta name="description" content="Compare ride-hailing fares across every app in your country.">
+<meta name="theme-color" content="#15171C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FareScout">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <img src="icons/favicon.png" alt="" width="28" height="28">
+    <span>FareScout</span>
+  </div>
+  <label class="country">
+    <span class="sr">Country</span>
+    <select id="country" aria-label="Country"></select>
+  </label>
+  <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Zm8.6-2.3.1-1.2-.1-1.2 2-1.6-2-3.4-2.4 1a8 8 0 0 0-2-1.2L15.8 3h-3.9l-.4 2.6a8 8 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6-.1 1.2.1 1.2-2 1.6 2 3.4 2.4-1a8 8 0 0 0 2 1.2l.4 2.6h3.9l.4-2.6a8 8 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6Z"/></svg>
+  </button>
+</header>
+
+<main class="wrap">
+  <section class="plan" aria-label="Plan your trip">
+
+    <div class="card trip">
+      <div class="field" data-k="from">
+        <span class="pin pin-a" aria-hidden="true"></span>
+        <input id="from" type="text" placeholder="Pickup - search a place or address" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="sugg-from" aria-autocomplete="list">
+        <button class="mini star" data-star="from" aria-label="Save pickup as a favourite" title="Save this place" hidden>☆</button>
+        <button class="mini clear" data-clear="from" aria-label="Clear pickup" hidden>×</button>
+        <ul class="sugg" id="sugg-from" role="listbox" hidden></ul>
+      </div>
+      <div class="between">
+        <span class="line" aria-hidden="true"></span>
+        <button class="swap" id="swap" aria-label="Swap pickup and drop-off" title="Swap">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 3 3 7h3v8h2V7h3L7 3Zm10 18 4-4h-3V9h-2v8h-3l4 4Z"/></svg>
+        </button>
+      </div>
+      <div class="field" data-k="to">
+        <span class="pin pin-b" aria-hidden="true"></span>
+        <input id="to" type="text" placeholder="Drop-off - where to?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="sugg-to" aria-autocomplete="list">
+        <button class="mini star" data-star="to" aria-label="Save drop-off as a favourite" title="Save this place" hidden>☆</button>
+        <button class="mini clear" data-clear="to" aria-label="Clear drop-off" hidden>×</button>
+        <ul class="sugg" id="sugg-to" role="listbox" hidden></ul>
+      </div>
+      <div class="quick">
+        <button class="pill" id="locBtn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 3h-2.1A7 7 0 0 0 13 5.1V3h-2v2.1A7 7 0 0 0 5.1 11H3v2h2.1a7 7 0 0 0 5.9 5.9V21h2v-2.1a7 7 0 0 0 5.9-5.9H21v-2Zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg>
+          Use my location
+        </button>
+        <div id="savedChips" class="saved"></div>
+      </div>
+    </div>
+
+    <div class="card opts">
+      <div class="opt">
+        <span class="opt-l">When</span>
+        <div class="seg" id="whenSeg" role="group" aria-label="When">
+          <button type="button" data-v="now" aria-pressed="true">Now</button>
+          <button type="button" data-v="later" aria-pressed="false">Later</button>
+        </div>
+      </div>
+      <div class="opt" id="atRow" hidden>
+        <label class="opt-l" for="whenAt">Pickup time</label>
+        <input type="datetime-local" id="whenAt">
+      </div>
+      <p class="tzhint" id="tzHint" hidden></p>
+      <div class="opt">
+        <span class="opt-l">Passengers</span>
+        <div class="seg" id="seatSeg" role="group" aria-label="Passengers">
+          <button type="button" data-v="1" aria-pressed="true">1</button>
+          <button type="button" data-v="4" aria-pressed="false">2-4</button>
+          <button type="button" data-v="6" aria-pressed="false">5-6</button>
+        </div>
+      </div>
+      <div class="chips" id="typeChips" role="group" aria-label="Ride type"></div>
+    </div>
+
+    <button class="go" id="goBtn" type="button">
+      <span class="go-t">Compare fares</span>
+      <span class="spin" aria-hidden="true"></span>
+    </button>
+
+    <div class="card route" id="routeBox" hidden>
+      <div class="route-top">
+        <div>
+          <div class="route-km" id="routeKm"></div>
+          <div class="route-sub" id="routeSub"></div>
+        </div>
+        <button class="pill" id="shareBtn" type="button">Copy summary</button>
+      </div>
+      <div id="map" class="map" role="img" aria-label="Map of the route"></div>
+    </div>
+
+    <div id="recentBox" class="recent" hidden></div>
+  </section>
+
+  <section class="results" id="results" aria-live="polite"></section>
+</main>
+
+<footer class="foot">
+  <span id="provider"></span>
+  <button class="linkish" id="aboutBtn" type="button">How prices are estimated</button>
+</footer>
+
+<!-- Calibrate -->
+<dialog id="calDlg" class="sheet">
+  <form method="dialog" id="calForm">
+    <h3>What did <span id="calApp">the app</span> show?</h3>
+    <p class="muted">Open the app, type the same pickup and drop-off, and enter the price it shows. FareScout uses it to tune future estimates for this app.</p>
+    <label class="lbl" for="calVal">Price for this trip (<span id="calCur"></span>)</label>
+    <input id="calVal" type="text" inputmode="decimal" autocomplete="off">
+    <p class="err" id="calErr" hidden></p>
+    <div class="btns">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="calSave">Save price</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Save place -->
+<dialog id="placeDlg" class="sheet">
+  <form method="dialog" id="placeForm">
+    <h3>Save this place</h3>
+    <p class="muted" id="placeWhat"></p>
+    <label class="lbl" for="placeName">Name</label>
+    <input id="placeName" type="text" maxlength="24" placeholder="Home, Uni, Work...">
+    <div class="btns">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Settings -->
+<dialog id="setDlg" class="sheet tall">
+  <div class="sheet-head">
+    <h3>Settings</h3>
+    <button class="icon-btn" data-close aria-label="Close">×</button>
+  </div>
+  <div class="sheet-body" id="setBody"></div>
+</dialog>
+
+<!-- About -->
+<dialog id="aboutDlg" class="sheet tall">
+  <div class="sheet-head">
+    <h3>How prices are estimated</h3>
+    <button class="icon-btn" data-close aria-label="Close">×</button>
+  </div>
+  <div class="sheet-body" id="aboutBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

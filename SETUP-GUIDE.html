@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FareScout setup guide</title>
+<style>
+  :root { color-scheme: light dark; --ink: light-dark(#15171C, #EEF0F3); --soft: light-dark(#F2F3F5, #20242B); --mut: light-dark(#5B616E, #9BA1AD); --bg: light-dark(#fff, #0E1013); --y: #FFC53D; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 34px; line-height: 1.1; margin: 0 0 8px; }
+  h2 { font-size: 23px; margin: 40px 0 10px; padding-top: 18px; border-top: 1px solid var(--soft); }
+  h3 { font-size: 18px; margin: 22px 0 6px; }
+  p.lead { color: var(--mut); font-size: 18px; margin: 0 0 18px; }
+  ol li, ul li { margin-bottom: 8px; }
+  code, kbd { background: var(--soft); padding: 1px 6px; border-radius: 6px; font-size: 14.5px; overflow-wrap: anywhere; }
+  .box { background: var(--soft); border-left: 4px solid var(--y); border-radius: 10px; padding: 12px 16px; margin: 14px 0; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+  .toc a { background: var(--soft); color: var(--ink); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: 14.5px; }
+  a { color: #1F6FEB; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--soft); vertical-align: top; }
+</style>
+</head>
+<body>
+<main>
+<h1>FareScout setup guide</h1>
+<p class="lead">FareScout is a small web app. To use it on your iPhone you put it online once (free, about 5 minutes), then add it to your Home Screen like a normal app.</p>
+
+<div class="toc">
+  <a href="#online">1. Put it online</a>
+  <a href="#iphone">2. Add to iPhone</a>
+  <a href="#google">3. Google search (optional)</a>
+  <a href="#use">4. Using it</a>
+  <a href="#help">5. Problems</a>
+</div>
+
+<div class="box"><b>Why not just open the file?</b> Phones can't open a web app from a zip file, and location, offline mode and Google search all need a proper <code>https://</code> web address. GitHub Pages gives you one for free.</div>
+
+<h2 id="online">1. Put it online with GitHub Pages (free)</h2>
+<ol>
+  <li>Unzip <b>FareScout.zip</b> on your laptop. You get a folder called <b>FareScout</b>.</li>
+  <li>Go to <a href="https://github.com/signup">github.com</a> and make a free account (skip if you have one).</li>
+  <li>Click the <b>+</b> at the top right → <b>New repository</b>.
+    <ul>
+      <li>Repository name: <code>farescout</code></li>
+      <li>Choose <b>Public</b> (free GitHub Pages needs public)</li>
+      <li>Click <b>Create repository</b>.</li>
+    </ul>
+  </li>
+  <li>On the new empty page click the link <b>uploading an existing file</b>.</li>
+  <li>Open the unzipped <b>FareScout</b> folder, select <b>everything inside it</b> (Ctrl + A) and drag it into the browser window. Folders like <code>icons</code> and <code>vendor</code> must come along - use Chrome or Edge, which upload folders when you drag them.</li>
+  <li>Wait until every file is listed, then click <b>Commit changes</b>.</li>
+  <li>Open the repository's <b>Settings</b> tab → <b>Pages</b> (left menu).</li>
+  <li>Under <b>Branch</b> pick <code>main</code> and <code>/ (root)</code>, then <b>Save</b>.</li>
+  <li>Wait about a minute and refresh. GitHub shows your link, which looks like<br><code>https://YOUR-USERNAME.github.io/farescout/</code></li>
+</ol>
+<div class="box">Check: <code>index.html</code> must be at the top level of the repository (not inside another <code>FareScout</code> folder). If the link shows a 404 page, that's almost always the reason - re-upload the <i>contents</i> of the folder.</div>
+
+<h2 id="iphone">2. Add it to your iPhone Home Screen</h2>
+<ol>
+  <li>Open your GitHub Pages link in <b>Safari</b>.</li>
+  <li>Tap the <b>Share</b> button (square with an arrow) → <b>Add to Home Screen</b> → <b>Add</b>.</li>
+  <li>Open FareScout from the new icon. It runs full-screen like an app and remembers your saved places and real prices.</li>
+</ol>
+<p>On Android: open the link in Chrome → menu → <b>Install app</b> / <b>Add to Home screen</b>. On your laptop, just bookmark the link.</p>
+
+<h2 id="google">3. Turn on Google search and live traffic (optional)</h2>
+<p>Without this, FareScout uses free OpenStreetMap search and adds typical traffic. That works, but Google finds shops, condos and building entrances much better and gives live traffic, which makes per-minute prices more accurate.</p>
+<p>Google needs a card on file, but gives a free allowance every month - far more than one person comparing rides will use. Set the budget alert in step 8 so you're never surprised.</p>
+<ol>
+  <li>Go to <a href="https://console.cloud.google.com/">console.cloud.google.com</a> and sign in with your Google account.</li>
+  <li>Top bar → project picker → <b>New project</b> → name it <code>FareScout</code> → <b>Create</b>, and make sure it's selected.</li>
+  <li>Left menu → <b>Billing</b> → link a billing account (add your card). This is required by Google even for the free allowance.</li>
+  <li>Left menu → <b>APIs &amp; Services</b> → <b>Library</b>. Search for and click <b>Enable</b> on each of these three:
+    <ul><li><b>Maps JavaScript API</b></li><li><b>Places API (New)</b></li><li><b>Routes API</b></li></ul>
+  </li>
+  <li><b>APIs &amp; Services</b> → <b>Credentials</b> → <b>Create credentials</b> → <b>API key</b>. Copy the key (starts with <code>AIza</code>).</li>
+  <li>Click the key to edit it (this stops other people using it):
+    <ul>
+      <li><b>Application restrictions</b>: <b>Websites</b> → <b>Add</b> → <code>https://YOUR-USERNAME.github.io/*</code></li>
+      <li><b>API restrictions</b>: <b>Restrict key</b> → tick the three APIs above → <b>Save</b>.</li>
+    </ul>
+  </li>
+  <li>Open FareScout → ⚙ Settings → paste the key under <b>Google Maps API key</b> → <b>Save and restart</b>. The footer should now say <i>Places and traffic: Google Maps</i>.</li>
+  <li>Safety net: <b>Billing</b> → <b>Budgets &amp; alerts</b> → <b>Create budget</b> → amount <code>1</code> USD → email alerts on.</li>
+</ol>
+<div class="box">If the footer says Google is off, open Settings: the red message tells you what Google complained about. The usual causes are: an API not enabled (step 4), billing not linked (step 3), or the website address in step 6 not matching your GitHub link. Changes can take a few minutes to start working. FareScout keeps working with free search in the meantime.</div>
+
+<h2 id="use">4. Using FareScout</h2>
+<table>
+  <tr><th>What</th><th>How</th></tr>
+  <tr><td>Country</td><td>Top bar. It picks the country you're in automatically, and switches if "Use my location" finds you somewhere else.</td></tr>
+  <tr><td>Pickup / drop-off</td><td>Type like in Google Maps and tap a suggestion. ☆ saves a place (Home, Uni...). ⇅ swaps them.</td></tr>
+  <tr><td>Later</td><td>Pick a time in the country's local time. Peak hours, night rates and the traffic forecast change with it.</td></tr>
+  <tr><td>Passengers and type</td><td>"5-6" shows only bigger cars. "Bike &amp; rickshaw" appears where those exist (Pakistan).</td></tr>
+  <tr><td>Open</td><td>Uber and Grab open with your route already filled in. Other apps open on their App Store page (it shows <b>Open</b> if you have the app). The drop-off is copied, so paste it into the app's "Where to?" box.</td></tr>
+  <tr><td>I got a real price</td><td>After you see the real price in an app, enter it. FareScout learns that app's real level (it uses the middle of your last 8 prices) and every future estimate gets closer. This is the single best way to make the numbers accurate.</td></tr>
+  <tr><td>More apps</td><td>Smaller licensed apps with no published prices are listed under the results. Add one real price and they get estimates too.</td></tr>
+  <tr><td>Settings</td><td>Hide apps you don't use, type in exact rates if you know them, delete saved places, copy a backup to move everything to another phone.</td></tr>
+</table>
+
+<h3>Why the prices are estimates</h3>
+<p>None of the ride apps let outside apps read their live prices, and their prices move every few minutes with demand ("surge"). So FareScout uses the real route and traffic, each app's published rate card (base fare, per km, per minute, minimum, fees), typical peak-hour pricing, and then your own real prices. Each ride shows a likely range; the top of the range allows for heavy surge. Always confirm the final price inside the app before booking.</p>
+
+<h3>Countries and apps included</h3>
+<table>
+  <tr><td>Malaysia</td><td>Grab, Bolt, AirAsia MOVE, inDrive, Maxim, MyCar, EzCab, street taxi + Trip.com, Daxsee, Eego, Cherry Go, GoMyHire, Kumpool</td></tr>
+  <tr><td>Singapore</td><td>Grab, Gojek, TADA, Ryde, CDG Zig (taxi + ComfortRIDE) + Geolah, Trans-cab, Strides, Prime Taxi</td></tr>
+  <tr><td>Australia</td><td>Uber, DiDi, Bolt, inDrive, 13cabs, GoCatch + Shebah, Rydo, Silver Service, Black &amp; White Cabs</td></tr>
+  <tr><td>Pakistan</td><td>Yango, inDrive (car + moto), Bykea (bike, rickshaw, car)</td></tr>
+  <tr><td>Saudi Arabia</td><td>Uber (Saver, X, Comfort, XL, Black), Careem, Bolt, Jeeny, Kaiian, inDrive + Ego, KDDAD</td></tr>
+  <tr><td>UAE</td><td>Careem (Hala taxi, Economy, MAX), Uber, Bolt, Yango, ZED, DTC, street taxi + S'hail, inDrive</td></tr>
+</table>
+<p>Rate cards live in <code>data.js</code> and were last checked on 4 December 2026. Sources are listed inside the app under "How prices are estimated".</p>
+
+<h2 id="help">5. Problems</h2>
+<table>
+  <tr><td>Search finds nothing</td><td>Check the country in the top bar. Free search knows big places and streets well but not every shop - try a nearby landmark, or turn on Google (section 3).</td></tr>
+  <tr><td>"Use my location" fails</td><td>iPhone: Settings → Privacy &amp; Security → Location Services → Safari Websites → While Using. It only works on the https GitHub link.</td></tr>
+  <tr><td>"Grab didn't open"</td><td>Grab isn't installed, or iOS asked "Open in Grab?" and it was dismissed. Tap Open again or use the App Store button.</td></tr>
+  <tr><td>A price is clearly off</td><td>Tap <b>I got a real price</b> and enter what the app showed. One price fixes most of the gap.</td></tr>
+  <tr><td>Updated files don't show</td><td>Close FareScout fully and open it again (it keeps an offline copy and refreshes it in the background).</td></tr>
+</table>
+</main>
+</body>
+</html>
